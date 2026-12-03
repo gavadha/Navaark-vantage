@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var params = new URLSearchParams(window.location.search);
-  var brandSlug = params.get("brand") || "small-scale";
+  var brandSlug = params.get("brand") || "national-scale";
   var channelFilter = "All";
   var chart = null;
   var state = { config: null, data: null, brands: [] };
@@ -93,6 +93,35 @@
     if (chCovered) chCovered.textContent = "In this demo: " + c.channels.map(function (ch) { return ch.name; }).join(", ") + ". We map your channels into the same view. We handle the setup for you.";
   }
 
+  function hasDoors(name) {
+    // A channel counts as a store channel when the config gives it real doors.
+    // Amazon / DTC / Distributor carry stores: 1 as a placeholder and are not doors.
+    var ch = null;
+    state.config.channels.forEach(function (c) { if (c.name === name) ch = c; });
+    return !!ch && ch.stores > 1;
+  }
+
+  function storeVelocity(rows) {
+    // Store-only velocity: store-channel units / doors / weeks.
+    // Matches the ShelfKeep memo. Amazon / DTC / Distributor are excluded
+    // because their velocity is units per 100 orders, not units per store,
+    // and averaging the two together is what made the KPI disagree with the memo.
+    var storeRows = rows.filter(function (r) { return hasDoors(r.channel); });
+    if (!storeRows.length) return null;
+    var doors = 0, seen = {};
+    storeRows.forEach(function (r) {
+      if (seen[r.channel]) return;
+      seen[r.channel] = true;
+      state.config.channels.forEach(function (c) { if (c.name === r.channel) doors += c.stores; });
+    });
+    var weeks = {};
+    storeRows.forEach(function (r) { weeks[r.week] = true; });
+    var nWeeks = Object.keys(weeks).length;
+    if (!doors || !nWeeks) return null;
+    var units = storeRows.reduce(function (a, r) { return a + r.units; }, 0);
+    return units / doors / nWeeks;
+  }
+
   function renderKpis() {
     var rows = filteredWeekly();
     var sales = rows.reduce(function (a, r) { return a + r.sales; }, 0);
@@ -100,10 +129,14 @@
     var units = rows.reduce(function (a, r) { return a + r.units; }, 0);
     var ded = rows.reduce(function (a, r) { return a + r.deductions; }, 0);
     var yoy = pct(sales, prior);
+    var sv = storeVelocity(rows);
+    var velocityKpi = sv != null
+      ? { label: "Velocity — stores (units/store/wk)", value: sv.toFixed(1), delta: "store channels only", cls: "flat" }
+      : { label: "Velocity (units/100 orders)", value: avg(rows.map(function (r) { return r.velocity_upsw; })).toFixed(1), delta: "online / distributor — units per 100 orders", cls: "flat" };
     var kpis = [
       { label: "Total sales", value: fmtMoney(sales), delta: (yoy >= 0 ? "+" : "") + yoy.toFixed(1) + "% vs prior year", cls: yoy >= 0 ? "up" : "down" },
       { label: "Units", value: fmtNum(units), delta: "across " + (channelFilter === "All" ? state.config.channels.length : 1) + " channel(s)", cls: "flat" },
-      { label: "Velocity (units/store/wk)", value: avg(rows.map(function (r) { return r.velocity_upsw; })).toFixed(1), delta: "units per store per week", cls: "flat" },
+      velocityKpi,
       { label: "Weeks of supply", value: avg(rows.map(function (r) { return r.weeks_of_supply; })).toFixed(1), delta: "target: 2–4 weeks", cls: "flat" },
       { label: "OTIF %", value: avg(rows.map(function (r) { return r.otif_pct; })).toFixed(1) + "%", delta: "on-time, in-full", cls: "flat" },
       { label: "Deductions", value: fmtMoney(ded), delta: (ded / Math.max(sales, 1) * 100).toFixed(2) + "% of sales", cls: ded / Math.max(sales, 1) > 0.015 ? "down" : "flat" },
