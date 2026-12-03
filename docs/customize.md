@@ -4,7 +4,7 @@
 
 1. Copy a demo brand folder that is closest to the customer's category:
    ```bash
-   cp -r brands/food-beverage brands/acme-foods
+   cp -r brands/small-scale brands/acme-foods
    ```
 2. Edit `brands/acme-foods/config.json`:
    - `brand_name`, `display_name`, `category`, `tagline`

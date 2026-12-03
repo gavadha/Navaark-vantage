@@ -1,0 +1,145 @@
+{
+  "brand_slug": "national-scale",
+  "brand_name": "Summit Ridge Foods",
+  "display_name": "Summit Ridge Foods",
+  "category": "Food & Beverage",
+  "tagline": "Better-for-you snacks \u2014 bars, clusters and drinks",
+  "currency": "USD",
+  "date_range": "2025-11-17 to 2026-11-15",
+  "data_as_of": "2026-11-15",
+  "sample_data": true,
+  "channels": [
+    {
+      "name": "Walmart",
+      "color": "#0071ce",
+      "stores": 4200
+    },
+    {
+      "name": "Target",
+      "color": "#cc0000",
+      "stores": 1900
+    },
+    {
+      "name": "Kroger",
+      "color": "#005daa",
+      "stores": 1300
+    },
+    {
+      "name": "Whole Foods",
+      "color": "#00674b",
+      "stores": 500
+    },
+    {
+      "name": "Sprouts",
+      "color": "#7ab648",
+      "stores": 400
+    },
+    {
+      "name": "Costco",
+      "color": "#b42318",
+      "stores": 600
+    },
+    {
+      "name": "CVS",
+      "color": "#7c3aed",
+      "stores": 1100
+    },
+    {
+      "name": "Amazon",
+      "color": "#ff9900",
+      "stores": 1
+    },
+    {
+      "name": "DTC",
+      "color": "#0e7c7b",
+      "stores": 1
+    },
+    {
+      "name": "Distributor",
+      "color": "#6b7280",
+      "stores": 1
+    }
+  ],
+  "channel_colors": {
+    "Walmart": "#0071ce",
+    "Target": "#cc0000",
+    "Kroger": "#005daa",
+    "Whole Foods": "#00674b",
+    "Sprouts": "#7ab648",
+    "Costco": "#b42318",
+    "CVS": "#7c3aed",
+    "Amazon": "#ff9900",
+    "DTC": "#0e7c7b",
+    "Distributor": "#6b7280"
+  },
+  "kpis": [
+    "total_sales",
+    "units",
+    "velocity",
+    "weeks_of_supply",
+    "otif_pct",
+    "deductions"
+  ],
+  "products": [
+    {
+      "sku": "SR-OAT-HON",
+      "name": "Oat Bar \u2014 Honey",
+      "price": 3.49
+    },
+    {
+      "sku": "SR-OAT-COC",
+      "name": "Oat Bar \u2014 Cocoa",
+      "price": 3.49
+    },
+    {
+      "sku": "SR-NUT-SEA",
+      "name": "Nut Bar \u2014 Sea Salt Caramel",
+      "price": 3.49
+    },
+    {
+      "sku": "SR-PRO-CHO",
+      "name": "Protein Bar \u2014 Chocolate",
+      "price": 3.49
+    },
+    {
+      "sku": "SR-PRO-PB",
+      "name": "Protein Bar \u2014 Peanut Butter",
+      "price": 3.49
+    },
+    {
+      "sku": "SR-TRL-MIX",
+      "name": "Trail Mix \u2014 Nut Clusters",
+      "price": 4.99
+    },
+    {
+      "sku": "SR-SW-LIM",
+      "name": "Sparkling Water \u2014 Lime",
+      "price": 1.99
+    },
+    {
+      "sku": "SR-SW-BER",
+      "name": "Sparkling Water \u2014 Berry",
+      "price": 1.99
+    },
+    {
+      "sku": "SR-PS-COL",
+      "name": "Prebiotic Soda \u2014 Cola",
+      "price": 2.49
+    },
+    {
+      "sku": "SR-PS-GIN",
+      "name": "Prebiotic Soda \u2014 Ginger",
+      "price": 2.49
+    },
+    {
+      "sku": "SR-FCH-BER",
+      "name": "Fruit Chews \u2014 Berry",
+      "price": 2.99
+    },
+    {
+      "sku": "SR-GRA-HON",
+      "name": "Granola Bites \u2014 Honey",
+      "price": 3.99
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var params = new URLSearchParams(window.location.search);
-  var brandSlug = params.get("brand") || "food-beverage";
+  var brandSlug = params.get("brand") || "small-scale";
   var channelFilter = "All";
   var chart = null;
   var state = { config: null, data: null, brands: [] };
@@ -34,6 +34,19 @@
   function filteredWeekly() {
     return state.data.weekly.filter(function (row) {
       return channelFilter === "All" || row.channel === channelFilter;
+    });
+  }
+
+  function renderScaleToggle() {
+    // Two labeled scale choices; the dropdown below still lists every brand.
+    document.querySelectorAll(".scale-toggle button[data-brand]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-brand") === brandSlug);
+      btn.onclick = function () {
+        if (btn.getAttribute("data-brand") === brandSlug) return;
+        var p = new URLSearchParams(window.location.search);
+        p.set("brand", btn.getAttribute("data-brand"));
+        window.location.search = p.toString();
+      };
     });
   }
 
@@ -72,6 +85,12 @@
     $("headline").textContent = d.headline;
     $("date-range").textContent = c.date_range;
     $("data-as-of").textContent = "Data as of " + c.data_as_of;
+    var weeks = [];
+    d.weekly.forEach(function (r) { if (weeks.indexOf(r.week) === -1) weeks.push(r.week); });
+    var trendTitle = $("trend-title");
+    if (trendTitle) trendTitle.textContent = weeks.length + "-week sales trend by channel, vs prior year";
+    var chCovered = $("channels-covered");
+    if (chCovered) chCovered.textContent = "In this demo: " + c.channels.map(function (ch) { return ch.name; }).join(", ") + ". We map your channels into the same view. We handle the setup for you.";
   }
 
   function renderKpis() {
@@ -635,6 +654,7 @@
     state.brands = idx.brands;
     if (!state.brands.some(function (b) { return b.slug === brandSlug; })) brandSlug = state.brands[0].slug;
     renderBrandSwitcher();
+    renderScaleToggle();
     return Promise.all([
       loadJSON("brands/" + brandSlug + "/config.json"),
       loadJSON("brands/" + brandSlug + "/data.json")

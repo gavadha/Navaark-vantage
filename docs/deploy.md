@@ -14,7 +14,7 @@ Do not just double-click `index.html`: browsers block `fetch()` for the JSON fil
 
 1. Create a repo (e.g. `navaark-vantage`), push this folder to the `main` branch.
 2. In the repo: Settings → Pages → Source: Deploy from a branch → Branch: `main`, Folder: `/ (root)`.
-3. Wait a minute, open the Pages URL. The dashboard loads at `/` and brand URLs work as `?brand=food-beverage`.
+3. Wait a minute, open the Pages URL. The dashboard loads at `/` and brand URLs work as `?brand=small-scale`.
 
 No build step, no Actions workflow needed. Plain HTML + CSS + JS + JSON.
 

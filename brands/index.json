@@ -1,9 +1,28 @@
 {
   "brands": [
-    {"slug": "food-beverage", "label": "Food & Beverage"},
-    {"slug": "health-beauty", "label": "Health & Beauty"},
-    {"slug": "household", "label": "Household"},
-    {"slug": "pet", "label": "Pet"},
-    {"slug": "baby", "label": "Baby"}
+    {
+      "slug": "small-scale",
+      "label": "Small scale \u2014 about 90 doors (Cedar Creek Snacks)"
+    },
+    {
+      "slug": "national-scale",
+      "label": "National scale \u2014 about 10,000 doors (Summit Ridge Foods)"
+    },
+    {
+      "slug": "health-beauty",
+      "label": "Health & Beauty"
+    },
+    {
+      "slug": "household",
+      "label": "Household"
+    },
+    {
+      "slug": "pet",
+      "label": "Pet"
+    },
+    {
+      "slug": "baby",
+      "label": "Baby"
+    }
   ]
 }

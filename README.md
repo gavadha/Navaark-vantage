@@ -2,7 +2,7 @@
 
 **See every channel. See what's next.**
 
-One view of sales across Walmart, Amazon, Target, DTC/Shopify and distributors (UNFI/KeHE), with predictions. A one-time setup product for $5M–$100M CPG brands.
+One view of sales across Walmart, Amazon, Target, DTC/Shopify and distributors (UNFI/KeHE), with predictions. Built for founder-led CPG brands, from a first chain to national retail.
 
 Many brands use this framework — your data drops into the same framework, with your channels, SKUs and definitions.
 
@@ -20,11 +20,15 @@ No build step. No npm. No backend. No API keys.
 3. Or deploy it on GitHub Pages — see `docs/deploy.md`.
 
 Try the demo brands with the dropdown, or with a URL:
-`index.html?brand=food-beverage` (default, hero — 52 weeks)
+`index.html` (default, small scale — Cedar Creek Snacks, about 90 doors, 26 weeks)
+`index.html?brand=small-scale` (small scale — about 90 doors)
+`index.html?brand=national-scale` (national scale — Summit Ridge Foods, about 10,000 doors, 52 weeks)
 `index.html?brand=health-beauty`
 `index.html?brand=household`
 `index.html?brand=pet`
 `index.html?brand=baby`
+
+The two scale views are the same dashboard at two sizes: use the "Small scale" and "National scale" buttons at the top of the page to switch. Both brands are fictional samples.
 
 ## What's in here
 
@@ -43,7 +47,7 @@ Try the demo brands with the dropdown, or with a URL:
 That is the whole deployment model — copy a folder, edit two files, done:
 
 ```bash
-cp -r brands/food-beverage brands/acme-foods
+cp -r brands/small-scale brands/acme-foods
 # edit brands/acme-foods/config.json  — brand name, category, channels, colours, products
 # edit brands/acme-foods/data.json    — weekly rows in the same schema
 # add {"slug": "acme-foods", "label": "Acme Foods"} to brands/index.json
@@ -55,7 +59,7 @@ Departments are **views, not folders**: Sales, Inventory & Supply Chain, and Fin
 
 ## Sample data
 
-Sample data in the Vantage framework — your data drops into the same framework. The demo brands are clearly sample brands (e.g. Golden Hour Snacks for Food & Beverage). No client names, testimonials, or specific client results are shown in this demo.
+Sample data in the Vantage framework — your data drops into the same framework. The demo brands are clearly sample brands (Cedar Creek Snacks at small scale and Summit Ridge Foods at national scale). No client names, testimonials, or specific client results are shown in this demo.
 
 Demo data is plausible on purpose: seasonality, a promo lift, a stockout, and a deduction spike are built in, so the exceptions and forecast sections have something real to show.
 

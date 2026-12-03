@@ -1,0 +1,69 @@
+{
+  "brand_slug": "small-scale",
+  "brand_name": "Cedar Creek Snacks",
+  "display_name": "Cedar Creek Snacks",
+  "category": "Food & Beverage",
+  "tagline": "Better-for-you snacks \u2014 oat bars and nut clusters",
+  "currency": "USD",
+  "date_range": "2026-05-18 to 2026-11-15",
+  "data_as_of": "2026-11-15",
+  "sample_data": true,
+  "channels": [
+    {
+      "name": "Walmart",
+      "color": "#0071ce",
+      "stores": 62
+    },
+    {
+      "name": "Sprouts",
+      "color": "#7ab648",
+      "stores": 28
+    },
+    {
+      "name": "Amazon",
+      "color": "#ff9900",
+      "stores": 1
+    },
+    {
+      "name": "DTC",
+      "color": "#0e7c7b",
+      "stores": 1
+    }
+  ],
+  "channel_colors": {
+    "Walmart": "#0071ce",
+    "Sprouts": "#7ab648",
+    "Amazon": "#ff9900",
+    "DTC": "#0e7c7b"
+  },
+  "kpis": [
+    "total_sales",
+    "units",
+    "velocity",
+    "weeks_of_supply",
+    "otif_pct",
+    "deductions"
+  ],
+  "products": [
+    {
+      "sku": "CC-OAT-HON",
+      "name": "Honey Oat Bar",
+      "price": 3.49
+    },
+    {
+      "sku": "CC-OAT-COC",
+      "name": "Cocoa Crunch Bar",
+      "price": 3.49
+    },
+    {
+      "sku": "CC-NUT-SEA",
+      "name": "Sea Salt Caramel Nut Bar",
+      "price": 3.49
+    },
+    {
+      "sku": "CC-TRL-MIX",
+      "name": "Trail Mix",
+      "price": 4.99
+    }
+  ]
+}
