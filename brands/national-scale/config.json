@@ -12,27 +12,27 @@
     {
       "name": "Walmart",
       "color": "#0071ce",
-      "stores": 4200
+      "stores": 3800
     },
     {
       "name": "Target",
       "color": "#cc0000",
-      "stores": 1900
+      "stores": 1800
     },
     {
       "name": "Kroger",
       "color": "#005daa",
-      "stores": 1300
+      "stores": 1200
     },
     {
       "name": "Whole Foods",
       "color": "#00674b",
-      "stores": 500
+      "stores": 450
     },
     {
       "name": "Sprouts",
       "color": "#7ab648",
-      "stores": 400
+      "stores": 350
     },
     {
       "name": "Costco",
@@ -42,7 +42,27 @@
     {
       "name": "CVS",
       "color": "#7c3aed",
-      "stores": 1100
+      "stores": 1000
+    },
+    {
+      "name": "Publix",
+      "color": "#009444",
+      "stores": 450
+    },
+    {
+      "name": "H-E-B",
+      "color": "#e4002b",
+      "stores": 150
+    },
+    {
+      "name": "Wegmans",
+      "color": "#b7791f",
+      "stores": 50
+    },
+    {
+      "name": "Sam's Club",
+      "color": "#00a0dc",
+      "stores": 150
     },
     {
       "name": "Amazon",
@@ -70,7 +90,11 @@
     "CVS": "#7c3aed",
     "Amazon": "#ff9900",
     "DTC": "#0e7c7b",
-    "Distributor": "#6b7280"
+    "Distributor": "#6b7280",
+    "Publix": "#009444",
+    "H-E-B": "#e4002b",
+    "Wegmans": "#b7791f",
+    "Sam's Club": "#00a0dc"
   },
   "kpis": [
     "total_sales",
