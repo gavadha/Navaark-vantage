@@ -4,7 +4,7 @@
 
 One view of sales across Walmart, Amazon, Target, DTC/Shopify and distributors (UNFI/KeHE), with predictions. Built for founder-led CPG brands, from a first chain to national retail.
 
-Many brands use this framework — your data drops into the same framework, with your channels, SKUs and definitions.
+Your data drops into the same framework, with your channels, SKUs and definitions.
 
 ## Run it in 2 minutes
 
