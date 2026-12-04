@@ -577,7 +577,7 @@
       sigRow("PO cut rate", "Share of ordered units the buyer cut or cancelled. Your records or EDI in real life, sample value shown.", "4% of units cut", "Under 5%", pass)
     ]);
     s5 += "<h3>Signal doors: sample stores by velocity</h3><table><thead><tr><th>Store</th><th>Channel</th><th class='num'>Velocity</th><th>Status</th></tr></thead><tbody>" + storeRows + "</tbody></table>";
-    s5 += "<h3>Action queue: what to do this week</h3><table><thead><tr><th>Cause</th><th class='num'>Dollars at stake</th><th>Next step</th><th>Owner</th></tr></thead><tbody>" + queueRows + "</tbody></table>";
+    s5 += "<h3>Next best action</h3><table><thead><tr><th>Cause</th><th class='num'>Dollars at stake</th><th>Next step</th><th>Owner</th></tr></thead><tbody>" + queueRows + "</tbody></table>";
 
     /* --- Where the numbers come from --- */
     var later = [
